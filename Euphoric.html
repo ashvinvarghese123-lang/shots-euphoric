@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Euphoric</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #0b0f14;
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+/* ---------- NAVBAR ---------- */
+nav {
+  position: fixed;
+  width: 100%;
+  padding: 20px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+}
+
+nav h1 {
+  font-size: 24px;
+  letter-spacing: 2px;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 300;
+  position: relative;
+}
+
+nav ul li a::after {
+  content: '';
+  width: 0%;
+  height: 2px;
+  background: #6cffb1;
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  transition: 0.4s;
+}
+
+nav ul li a:hover::after {
+  width: 100%;
+}
+
+/* ---------- HERO SECTION ---------- */
+.hero {
+  height: 100vh;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.4), #0b0f14),
+  url("img/IMG_8463.JPG") center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero h2 {
+  font-size: 64px;
+  font-weight: 700;
+  animation: fadeDown 1.5s ease;
+}
+
+.hero p {
+  font-size: 18px;
+  margin-top: 15px;
+  color: #d1d1d1;
+  animation: fadeUp 1.5s ease;
+}
+
+.hero a {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 14px 40px;
+  border: 1px solid #6cffb1;
+  color: #6cffb1;
+  text-decoration: none;
+  border-radius: 30px;
+  transition: 0.4s;
+}
+
+.hero a:hover {
+  background: #6cffb1;
+  color: #000;
+}
+
+/* ---------- SECTION ---------- */
+section {
+  padding: 100px 8%;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-title h3 {
+  font-size: 36px;
+}
+
+.section-title p {
+  color: #aaa;
+  font-size: 14px;
+}
+
+/* ---------- GALLERY ---------- */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.8s;
+}
+
+.card:hover img {
+  transform: scale(1.15);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+  display: flex;
+  align-items: flex-end;
+  padding: 20px;
+  opacity: 0;
+  transition: 0.6s;
+}
+
+.card:hover .overlay {
+  opacity: 1;
+}
+
+.overlay h4 {
+  font-size: 18px;
+}
+
+/* ---------- VIDEO SECTION ---------- */
+.video-section {
+  background: linear-gradient(to bottom, #0b0f14, #000);
+}
+.u{
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 50px 0;
+}
+.video-box{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.video-box {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  width: 280px;
+  height: 420px;
+  margin: auto;
+}
+
+.video-box video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 40px;
+  opacity: 0;
+  transition: 0.5s;
+}
+
+.video-box:hover .video-overlay {
+  opacity: 1;
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+  padding: 40px;
+  text-align: center;
+  background: #000;
+  font-size: 14px;
+  color: #777;
+}
+
+/* ---------- ANIMATIONS ---------- */
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px) {
+  .hero h2 {
+    font-size: 42px;
+  }
+}
+/* ---------- FOOTER PROFILE ---------- */
+footer {
+  padding: 60px 20px 40px;
+  background: #050607;
+  text-align: center;
+}
+
+.footer-profile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.footer-profile img {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #7fffd4;
+  transition: 0.4s;
+}
+
+.footer-profile img:hover {
+  transform: scale(1.08);
+}
+
+.footer-text h4 {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.footer-text a {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 14px;
+  color: #7fffd4;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.footer-text a:hover {
+  color: #ffffff;
+}
+
+.footer-copy {
+  margin-top: 20px;
+  font-size: 13px;
+  color: #777;
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+  <h1>Euphoric</h1>
+  <ul>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#videos">Videos</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div>
+    <h2>Euphoric</h2>
+    <p>A personal travel and editing blog capturing real journeys through creative visuals and meaningful stories.</p>
+    <a href="#gallery">Explore Works</a>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="section-title">
+    <h3>Nature Photography</h3>
+    <p>Captured moments of earth’s beauty</p>
+  </div>
+
+  <div class="gallery">
+    <div class="card">
+      <img src="img/IMG_8463.JPG">
+      <div class="overlay"><h4>Mountain View</h4></div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429">
+      <div class="overlay"><h4>Forest Path</h4></div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e">
+      <div class="overlay"><h4>Ocean Waves</h4></div>
+    </div>
+  </div>
+</section>
+
+<section class="video-section" id="videos">
+  <div class="section-title">
+    <h3>Cinematic Videos</h3>
+    <p>Immersive nature storytelling</p>
+  </div>
+  <div class="u">
+  <div class="video-box">
+    <video src="img/IMG_1949.mp4" autoplay muted loop></video>
+    <div class="video-overlay">▶</div>
+  </div>
+  <div class="video-box">
+    <video src="img/IMG_1949.mp4" autoplay muted loop></video>
+    <div class="video-overlay">▶</div>
+  </div>
+  <div class="video-box">
+    <video src="img/IMG_1949.mp4" autoplay muted loop></video>
+    <div class="video-overlay">▶</div>
+  </div>
+</div>
+</section>
+
+<footer id="contact">
+  <div class="footer-profile">
+    <img src="img/IMG_2777.jpg" alt="My Profile">
+    <div class="footer-text">
+      <h4>Ashvin Varghese</h4>
+      <a href="https://www.instagram.com/as_hvi_n?igsh=eXZ6bzdiYmFka3ky" target="_blank">
+        @as_hvi_n
+      </a>
+    </div>
+  </div>
+
+  <p class="footer-copy">
+    © 2026 Shots Of Euphoric • Crafted with Nature 🌿
+  </p>
+</footer>
+
+
+</body>
+</html>
